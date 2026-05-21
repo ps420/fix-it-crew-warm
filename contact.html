@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Fix-It Crew Cape Town</title>
+  <meta name="description" content="Get in touch with Fix-It Crew. Call, WhatsApp or email us for all your handyman needs in Cape Town.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Quick Contact Bar -->
+  <div class="quick-contact">
+    <div class="quick-contact-content">
+      <span><i class="fas fa-phone"></i> Need help? Call <a href="tel:0721234567">072 123 4567</a></span>
+      <span>Mon-Fri 8am-5pm | Sat 9am-1pm</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <div class="logo">
+        <div class="logo-icon">🛠️</div>
+        <div class="logo-text">
+          <h1>Fix-It Crew</h1>
+          <span>Your Neighborhood Handyman</span>
+        </div>
+      </div>
+      <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+      <nav>
+        <ul id="navMenu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="container">
+      <h1>Get In Touch</h1>
+      <p>We'd love to hear from you</p>
+    </div>
+  </section>
+
+  <!-- Contact Intro -->
+  <section style="background: var(--light-cream);">
+    <div class="container" style="max-width: 800px; text-align: center;">
+      <p style="font-size: 1.2rem; color: var(--warm-brown);">Have a question? Need a quote? Just want to say hi? We're here for it all. Reach out however works best for you - WhatsApp, phone, email, or the form below.</p>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section>
+    <div class="container">
+      <div class="contact-grid">
+        <!-- Contact Info -->
+        <div class="contact-info">
+          <h3><i class="fas fa-address-card" style="color: var(--terracotta); margin-right: 0.5rem;"></i> Contact Details</h3>
+          
+          <div class="contact-item">
+            <div class="icon"><i class="fas fa-user"></i></div>
+            <div class="text">
+              <strong>Contact Person</strong>
+              <span>Naeem</span>
+            </div>
+          </div>
+          
+          <div class="contact-item">
+            <div class="icon"><i class="fas fa-phone"></i></div>
+            <div class="text">
+              <strong>Phone</strong>
+              <span><a href="tel:0721234567" style="color: var(--warm-brown); text-decoration: none;">072 123 4567</a></span>
+            </div>
+          </div>
+          
+          <div class="contact-item">
+            <div class="icon" style="color: #25D366;"><i class="fab fa-whatsapp"></i></div>
+            <div class="text">
+              <strong>WhatsApp</strong>
+              <span><a href="https://wa.me/27721234567" target="_blank" style="color: #25D366; text-decoration: none;">072 123 4567</a></span>
+            </div>
+          </div>
+          
+          <div class="contact-item">
+            <div class="icon"><i class="fas fa-envelope"></i></div>
+            <div class="text">
+              <strong>Email</strong>
+              <span><a href="mailto:info@fixitcrew.co.za" style="color: var(--warm-brown); text-decoration: none;">info@fixitcrew.co.za</a></span>
+            </div>
+          </div>
+          
+          <div class="contact-item">
+            <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="text">
+              <strong>Location</strong>
+              <span>Cape Town & Surrounding Areas</span>
+            </div>
+          </div>
+          
+          <div class="contact-item">
+            <div class="icon"><i class="fas fa-clock"></i></div>
+            <div class="text">
+              <strong>Business Hours</strong>
+              <span>Mon-Fri: 8am-5pm<br>Saturday: 9am-1pm<br>Sunday: Closed</span>
+            </div>
+          </div>
+          
+          <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 2px solid var(--wood-light);">
+            <strong style="color: var(--dark-brown); display: block; margin-bottom: 1rem;">Follow Us</strong>
+            <div class="social-links" style="justify-content: flex-start;">
+              <a href="https://facebook.com/fixitcrew.sa" target="_blank" style="background: var(--dark-brown); color: white;"><i class="fab fa-facebook-f"></i></a>
+              <a href="https://instagram.com/fixitcrew.sa" target="_blank" style="background: var(--dark-brown); color: white;"><i class="fab fa-instagram"></i></a>
+              <a href="https://wa.me/27721234567" target="_blank" style="background: #25D366; color: white;"><i class="fab fa-whatsapp"></i></a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Contact Form -->
+        <div class="contact-form">
+          <h3><i class="fas fa-paper-plane" style="color: var(--terracotta); margin-right: 0.5rem;"></i> Send a Message</h3>
+          <form id="contactForm">
+            <div class="form-group">
+              <label for="name">Your Name *</label>
+              <input type="text" id="name" name="name" required placeholder="e.g., John Smith">
+            </div>
+            
+            <div class="form-group">
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" name="phone" required placeholder="e.g., 072 123 4567">
+            </div>
+            
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="e.g., john@example.com">
+            </div>
+            
+            <div class="form-group">
+              <label for="service">Service Needed</label>
+              <select id="service" name="service">
+                <option value="">Select a service...</option>
+                <option value="general">General Repairs & Maintenance</option>
+                <option value="plumbing">Plumbing Services</option>
+                <option value="electrical">Electrical Services</option>
+                <option value="painting">Painting & Waterproofing</option>
+                <option value="carpentry">Carpentry & Joinery</option>
+                <option value="tiling">Tiling & Flooring</option>
+                <option value="other">Other/Not Sure</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label for="message">Tell us about your project *</label>
+              <textarea id="message" name="message" rows="5" required placeholder="Describe what you need help with... the more details the better!"></textarea>
+            </div>
+            
+            <div class="form-group" style="display: flex; align-items: flex-start; gap: 0.5rem;">
+              <input type="checkbox" id="urgent" name="urgent" style="width: auto; margin-top: 0.3rem;">
+              <label for="urgent" style="margin-bottom: 0; font-weight: normal;">This is urgent - I need help ASAP</label>
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin: 0;">
+              <i class="fas fa-paper-plane"></i> Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Actions -->
+  <section style="background: var(--light-cream);">
+    <div class="container">
+      <div class="section-header">
+        <h2>Quick Actions</h2>
+        <div class="divider"></div>
+        <p>Get help fast</p>
+      </div>
+      <div class="features-grid">
+        <a href="tel:0721234567" style="text-decoration: none;">
+          <div class="feature" style="background: white; border-radius: 20px; padding: 2rem; text-align: center; box-shadow: 0 5px 20px rgba(0,0,0,0.08); transition: all 0.3s ease; cursor: pointer;">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">📞</div>
+            <h3 style="color: var(--dark-brown);">Call Now</h3>
+            <p style="color: var(--terracotta); font-size: 1.2rem; font-weight: 600;">072 123 4567</p>
+            <p style="color: var(--warm-brown);">Mon-Fri 8am-5pm<br>Sat 9am-1pm</p>
+          </div>
+        </a>
+        <a href="https://wa.me/27721234567" target="_blank" style="text-decoration: none;">
+          <div class="feature" style="background: white; border-radius: 20px; padding: 2rem; text-align: center; box-shadow: 0 5px 20px rgba(0,0,0,0.08); transition: all 0.3s ease; cursor: pointer;">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">💬</div>
+            <h3 style="color: var(--dark-brown);">WhatsApp</h3>
+            <p style="color: #25D366; font-size: 1.2rem; font-weight: 600;">Send Message</p>
+            <p style="color: var(--warm-brown);">Usually replies within hours<br>Photos welcome!</p>
+          </div>
+        </a>
+        <a href="mailto:info@fixitcrew.co.za" style="text-decoration: none;">
+          <div class="feature" style="background: white; border-radius: 20px; padding: 2rem; text-align: center; box-shadow: 0 5px 20px rgba(0,0,0,0.08); transition: all 0.3s ease; cursor: pointer;">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">✉️</div>
+            <h3 style="color: var(--dark-brown);">Email Us</h3>
+            <p style="color: var(--terracotta); font-size: 1rem; font-weight: 600;">info@fixitcrew.co.za</p>
+            <p style="color: var(--warm-brown);">Detailed enquiries<br>Quotes & scheduling</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section>
+    <div class="container" style="max-width: 900px;">
+      <div class="section-header">
+        <h2>Frequently Asked Questions</h2>
+        <div class="divider"></div>
+      </div>
+      <div style="background: white; border-radius: 20px; padding: 2rem; box-shadow: 0 5px 20px rgba(0,0,0,0.08);">
+        <div style="margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--wood-light);">
+          <h4 style="color: var(--dark-brown); margin-bottom: 0.5rem;"><i class="fas fa-question-circle" style="color: var(--terracotta); margin-right: 0.5rem;"></i> How quickly can you come out?</h4>
+          <p style="color: var(--warm-brown);">For urgent issues, we often can get to you same day or next day. For non-urgent work, we usually schedule within a week. Just ask and we'll be honest about our availability.</p>
+        </div>
+        <div style="margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--wood-light);">
+          <h4 style="color: var(--dark-brown); margin-bottom: 0.5rem;"><i class="fas fa-question-circle" style="color: var(--terracotta); margin-right: 0.5rem;"></i> Do you charge for quotes?</h4>
+          <p style="color: var(--warm-brown);">Nope! We provide free, no-obligation quotes for most jobs. For large projects requiring extensive assessment, we'll let you know upfront if there's any charge.</p>
+        </div>
+        <div style="margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--wood-light);">
+          <h4 style="color: var(--dark-brown); margin-bottom: 0.5rem;"><i class="fas fa-question-circle" style="color: var(--terracotta); margin-right: 0.5rem;"></i> What areas do you cover?</h4>
+          <p style="color: var(--warm-brown);">We primarily serve Cape Town and the surrounding areas including the Atlantic Seaboard, Southern Suburbs, Northern Suburbs, and Table View area. Not sure? Just ask!</p>
+        </div>
+        <div style="margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--wood-light);">
+          <h4 style="color: var(--dark-brown); margin-bottom: 0.5rem;"><i class="fas fa-question-circle" style="color: var(--terracotta); margin-right: 0.5rem;"></i> Is there a minimum charge?</h4>
+          <p style="color: var(--warm-brown);">We have a modest call-out fee that covers the first hour of work. We're transparent about our pricing and will explain everything before we start.</p>
+        </div>
+        <div>
+          <h4 style="color: var(--dark-brown); margin-bottom: 0.5rem;"><i class="fas fa-question-circle" style="color: var(--terracotta); margin-right: 0.5rem;"></i> What if I'm not happy with the work?</h4>
+          <p style="color: var(--warm-brown);">We stand by our work. If something's not right, we'll make it right. Your satisfaction is our priority - we're not done until you're happy.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+      <h2>Ready to Get Started?</h2>
+      <p>Don't let that broken thing stress you out any longer. We're here to help.</p>
+      <a href="tel:0721234567" class="btn btn-primary" style="background: white; color: var(--terracotta);"><i class="fas fa-phone"></i> Call 072 123 4567</a>
+      <a href="https://wa.me/27721234567" target="_blank" class="btn" style="background: #25D366; border-color: #25D366; color: white;"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>Fix-It Crew</h3>
+        <p>Your neighborhood handyman in Cape Town. Small team, big heart, quality work.</p>
+        <div class="social-links">
+          <a href="https://facebook.com/fixitcrew.sa" target="_blank"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://instagram.com/fixitcrew.sa" target="_blank"><i class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/27721234567" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Services</h3>
+        <ul>
+          <li><a href="services.html">General Repairs</a></li>
+          <li><a href="services.html">Plumbing</a></li>
+          <li><a href="services.html">Electrical</a></li>
+          <li><a href="services.html">Painting</a></li>
+          <li><a href="services.html">Carpentry</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Get in Touch</h3>
+        <p><i class="fas fa-phone"></i> 072 123 4567</p>
+        <p><i class="fas fa-envelope"></i> info@fixitcrew.co.za</p>
+        <p><i class="fas fa-map-marker-alt"></i> Cape Town & Surrounding Areas</p>
+        <p><i class="fas fa-clock"></i> Mon-Fri: 8am-5pm<br>Sat: 9am-1pm</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span class="current-year"></span> Fix-It Crew. All rights reserved. WE FIX. YOU RELAX.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

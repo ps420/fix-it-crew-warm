@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fix-It Crew | Friendly Local Handyman Cape Town</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --cream: #F5F1E8;
+      --cream-dark: #E8E0D0;
+      --brown: #8B7355;
+      --brown-dark: #6B563D;
+      --terracotta: #C17F59;
+      --gold: #D4AF37;
+      --navy: #2C3E50;
+    }
+    body {
+      font-family: 'Manrope', sans-serif;
+      background: var(--cream);
+      color: var(--navy);
+      line-height: 1.6;
+    }
+    .serif { font-family: 'DM Serif Display', serif; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 1.5rem; }
+    
+    /* Wood texture effect */
+    .wood-accent {
+      background: linear-gradient(180deg, 
+        var(--brown) 0%, 
+        var(--brown-dark) 50%,
+        var(--brown) 100%);
+      background-size: 100% 8px;
+    }
+    
+    /* Header */
+    header { 
+      background: var(--cream); 
+      border-bottom: 3px solid var(--brown);
+      position: sticky; top: 0; z-index: 100;
+    }
+    .nav-wrap { 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center; 
+      padding: 1rem 0; 
+    }
+    .logo { 
+      display: flex; 
+      align-items: center; 
+      gap: 0.75rem; 
+      text-decoration: none;
+      color: var(--navy);
+    }
+    .logo-badge {
+      width: 50px; height: 50px;
+      background: var(--terracotta);
+      border-radius: 50%;
+      display: grid; place-items: center;
+      font-size: 1.5rem;
+      border: 3px solid var(--brown);
+    }
+    .logo-text { 
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem; 
+      font-weight: 400;
+    }
+    .logo-tagline { 
+      font-size: 0.65rem; 
+      color: var(--terracotta); 
+      font-weight: 700; 
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    
+    nav { display: flex; gap: 2rem; align-items: center; }
+    nav a { 
+      color: var(--navy); 
+      text-decoration: none; 
+      font-weight: 600; 
+      font-size: 0.95rem;
+      position: relative;
+      padding: 0.5rem 0;
+    }
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--terracotta);
+      transition: width 0.3s;
+      border-radius: 2px;
+    }
+    nav a:hover::after, nav a.active::after { width: 100%; }
+    
+    .btn-warm {
+      background: var(--terracotta);
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      border-radius: 30px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 4px 0 var(--brown-dark);
+      transition: all 0.2s;
+    }
+    .btn-warm:hover {
+      background: var(--brown);
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--brown-dark);
+    }
+    
+    /* Hero */
+    .hero { 
+      padding: 4rem 0 5rem;
+      background: var(--cream);
+      position: relative;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--brown) 0px,
+        var(--brown) 20px,
+        var(--cream-dark) 20px,
+        var(--cream-dark) 40px
+      );
+    }
+    .hero-grid { 
+      display: grid; 
+      grid-template-columns: 1.1fr 0.9fr; 
+      gap: 3rem; 
+      align-items: center; 
+    }
+    .hero-welcome {
+      font-size: 0.85rem;
+      color: var(--terracotta);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    .hero h1 { 
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.5rem, 4vw, 3.5rem); 
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      color: var(--navy);
+    }
+    .hero h1 span { color: var(--terracotta); font-style: italic; }
+    .hero-subtitle { 
+      font-size: 1.15rem; 
+      margin-bottom: 2rem;
+      max-width: 480px;
+      color: var(--brown-dark);
+    }
+    .hero-cta { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+    .btn-large-warm {
+      background: var(--terracotta);
+      color: #fff;
+      padding: 1rem 2rem;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      text-decoration: none;
+      box-shadow: 0 5px 0 var(--brown-dark);
+      transition: all 0.2s;
+    }
+    .btn-large-warm:hover {
+      background: var(--brown);
+      transform: translateY(2px);
+      box-shadow: 0 3px 0 var(--brown-dark);
+    }
+    .hero-phone {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 1.1rem;
+      text-decoration: none;
+    }
+    
+    .hero-visual {
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+    .hero-card-warm {
+      background: #fff;
+      border-radius: 30px;
+      padding: 2.5rem;
+      text-align: center;
+      box-shadow: 
+        0 20px 50px rgba(139, 115, 85, 0.15),
+        0 0 0 8px var(--cream-dark);
+      max-width: 320px;
+      position: relative;
+    }
+    .hero-card-warm::before {
+      content: '';
+      position: absolute;
+      top: -15px;
+      right: 20px;
+      width: 40px;
+      height: 40px;
+      background: var(--gold);
+      border-radius: 50%;
+      opacity: 0.5;
+    }
+    .hero-card-warm::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 30px;
+      width: 25px;
+      height: 25px;
+      background: var(--terracotta);
+      border-radius: 50%;
+      opacity: 0.4;
+    }
+    .card-logo {
+      width: 90px;
+      height: 90px;
+      background: var(--cream);
+      border: 4px solid var(--brown);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 2.5rem;
+      margin: 0 auto 1.5rem;
+    }
+    .card-tagline {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.4rem;
+      color: var(--terracotta);
+      margin-bottom: 0.5rem;
+    }
+    .card-sub {
+      font-size: 0.9rem;
+      color: var(--brown);
+    }
+    
+    /* Trust Pills */
+    .trust-pills {
+      background: var(--brown);
+      padding: 1.25rem 0;
+    }
+    .pills-container {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .pill {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      padding: 0.5rem 1.25rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    
+    /* Services */
+    .section { padding: 4rem 0; }
+    .section-header { text-align: center; margin-bottom: 2.5rem; }
+    .section-handwritten {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.1rem;
+      color: var(--terracotta);
+      font-style: italic;
+      margin-bottom: 0.5rem;
+    }
+    h2 { 
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.25rem; 
+      font-weight: 400;
+      margin-bottom: 0.75rem;
+      color: var(--navy);
+    }
+    .section-subtitle { color: var(--brown); font-size: 1.05rem; }
+    
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .service-card-warm {
+      background: #fff;
+      border-radius: 20px;
+      padding: 1.75rem;
+      box-shadow: 0 10px 30px rgba(139, 115, 85, 0.08);
+      transition: all 0.3s;
+      position: relative;
+    }
+    .service-card-warm:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(139, 115, 85, 0.15);
+    }
+    .service-card-warm::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 20px;
+      right: 20px;
+      height: 4px;
+      background: var(--terracotta);
+      border-radius: 0 0 4px 4px;
+    }
+    .service-icon-warm {
+      width: 56px;
+      height: 56px;
+      background: var(--cream);
+      border: 2px solid var(--brown);
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+    }
+    .service-card-warm h3 { 
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.25rem; 
+      margin-bottom: 0.5rem;
+      color: var(--navy);
+    }
+    .service-card-warm p { 
+      font-size: 0.9rem; 
+      color: var(--brown);
+      line-height: 1.6;
+    }
+    
+    /* About */
+    .about-warm {
+      background: var(--cream-dark);
+      padding: 4rem 0;
+      position: relative;
+    }
+    .about-warm::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 20px;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 10px,
+        rgba(139, 115, 85, 0.1) 10px,
+        rgba(139, 115, 85, 0.1) 20px
+      );
+    }
+    .about-grid-warm {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .about-content h2 { margin-bottom: 1rem; }
+    .about-content p { margin-bottom: 1rem; color: var(--brown-dark); }
+    .about-image-warm {
+      background: linear-gradient(135deg, var(--terracotta), var(--brown));
+      border-radius: 30px;
+      height: 350px;
+      display: grid;
+      place-items: center;
+      font-size: 5rem;
+      box-shadow: 0 20px 50px rgba(139, 115, 85, 0.3);
+    }
+    
+    /* CTA */
+    .cta-warm {
+      background: var(--terracotta);
+      padding: 4rem 0;
+      text-align: center;
+      position: relative;
+    }
+    .cta-warm::before,
+    .cta-warm::after {
+      content: '';
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+    }
+    .cta-warm::before { top: -50px; left: 10%; }
+    .cta-warm::after { bottom: -50px; right: 10%; }
+    .cta-warm h2 { 
+      color: #fff; 
+      margin-bottom: 1rem;
+    }
+    .cta-warm p { 
+      color: rgba(255,255,255,0.9); 
+      margin-bottom: 2rem;
+      font-size: 1.1rem;
+    }
+    .btn-white {
+      background: #fff;
+      color: var(--terracotta);
+      padding: 1rem 2.5rem;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      text-decoration: none;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+      transition: all 0.2s;
+    }
+    .btn-white:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    }
+    
+    /* Footer */
+    footer {
+      background: var(--navy);
+      color: #fff;
+      padding: 3rem 0 2rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .footer-brand h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: var(--gold);
+    }
+    .footer-tagline {
+      color: var(--terracotta);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+    }
+    .footer-brand p { 
+      opacity: 0.8; 
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+    .footer-col h4 {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+      color: var(--gold);
+    }
+    .footer-col a, .footer-col p {
+      display: block;
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+    .footer-col a:hover { color: var(--gold); }
+    .footer-bottom {
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      text-align: center;
+      font-size: 0.85rem;
+      opacity: 0.6;
+    }
+    
+    @media (max-width: 900px) {
+      .hero-grid, .about-grid-warm { grid-template-columns: 1fr; }
+      .hero-visual { order: -1; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      nav { display: none; }
+    }
+    @media (max-width: 600px) {
+      .services-grid, .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="index.html" class="logo">
+        <div class="logo-badge">🏠</div>
+        <div>
+          <div class="logo-text">Fix-It Crew</div>
+          <div class="logo-tagline">WE FIX. YOU RELAX.</div>
+        </div>
+      </a>
+      <nav>
+        <a href="index.html" class="active">Home</a>
+        <a href="services.html">Services</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a href="contact.html" class="btn-warm">Get Quote</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-welcome">Your Local Cape Town Handyman</div>
+        <h1>Home Repairs Made <span>Simple</span></h1>
+        <p class="hero-subtitle">Hey there! I'm Naeem. Whether it's a leaky tap, a fresh coat of paint, or a complete renovation — I'm here to help make your home the best it can be.</p>
+        <div class="hero-cta">
+          <a href="contact.html" class="btn-large-warm">Let's Chat</a>
+          <a href="tel:0721234567" class="hero-phone">📞 072 123 4567</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card-warm">
+          <div class="card-logo">🛠️</div>
+          <div class="card-tagline">We Fix. You Relax.</div>
+          <div class="card-sub">Cape Town's Friendly Fixer</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust-pills">
+    <div class="container pills-container">
+      <span class="pill">🔧 General Repairs</span>
+      <span class="pill">🚿 Plumbing</span>
+      <span class="pill">⚡ Electrical</span>
+      <span class="pill">🎨 Painting</span>
+      <span class="pill">🪚 Carpentry</span>
+      <span class="pill">📐 Tiling</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-handwritten">— Here's How I Can Help —</div>
+        <h2>Services That Make Life Easier</h2>
+        <p class="section-subtitle">Six ways I can help around your home or business.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card-warm">
+          <div class="service-icon-warm">🔧</div>
+          <h3>General Repairs</h3>
+          <p>Doors, locks, drywall, and those odd jobs you've been meaning to get to.</p>
+        </div>
+        <div class="service-card-warm">
+          <div class="service-icon-warm">🚿</div>
+          <h3>Plumbing</h3>
+          <p>Leaks, installations, and making sure everything flows smoothly.</p>
+        </div>
+        <div class="service-card-warm">
+          <div class="service-icon-warm">⚡</div>
+          <h3>Electrical</h3>
+          <p>Safe, certified electrical work — from fixes to full installations.</p>
+        </div>
+        <div class="service-card-warm">
+          <div class="service-icon-warm">🎨</div>
+          <h3>Painting</h3>
+          <p>Fresh coats inside and out, plus waterproofing to protect your space.</p>
+        </div>
+        <div class="service-card-warm">
+          <div class="service-icon-warm">🪚</div>
+          <h3>Carpentry</h3>
+          <p>Custom shelves, cabinets, and woodwork built just for you.</p>
+        </div>
+        <div class="service-card-warm">
+          <div class="service-icon-warm">📐</div>
+          <h3>Tiling</h3>
+          <p>Beautiful floors and walls, installed with care and precision.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-warm">
+    <div class="container about-grid-warm">
+      <div class="about-content">
+        <div class="section-handwritten">— Nice To Meet You —</div>
+        <h2>Your Neighborhood Fixer</h2>
+        <p>I'm Naeem, and Fix-It Crew is my way of bringing reliable home services to Cape Town families and businesses. I believe in doing things right the first time — no shortcuts, no surprises.</p>
+        <p>From small repairs to big renovations, I treat every home like it's my own. That's the Fix-It Crew promise.</p>
+        <a href="about.html" style="color: var(--terracotta); font-weight: 700;">More About Me →</a>
+      </div>
+      <div class="about-image-warm">👋</div>
+    </div>
+  </section>
+
+  <section class="cta-warm">
+    <div class="container">
+      <h2>Let's Fix Something Together</h2>
+      <p>Drop me a WhatsApp or give me a call — I'm always happy to chat about your project.</p>
+      <a href="contact.html" class="btn-white">Get in Touch</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>Fix-It Crew</h3>
+          <div class="footer-tagline">WE FIX. YOU RELAX.</div>
+          <p>Your friendly local handyman across Cape Town. Quality work with a personal touch.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <a href="services.html">General Repairs</a>
+          <a href="services.html">Plumbing</a>
+          <a href="services.html">Electrical</a>
+          <a href="services.html">Painting</a>
+          <a href="services.html">Carpentry</a>
+          <a href="services.html">Tiling</a>
+        </div>
+        <div class="footer-col">
+          <h4>Service Areas</h4>
+          <p>Cape Town CBD</p>
+          <p>Southern Suburbs</p>
+          <p>Northern Suburbs</p>
+          <p>Table View</p>
+          <p>Stellenbosch</p>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Naeem</h4>
+          <p>📱 072 123 4567</p>
+          <p>📧 info@fixitcrew.co.za</p>
+          <p>Mon-Fri: 8am-5pm</p>
+          <p>Sat: 9am-1pm</p>
+          <p style="margin-top: 1rem;">
+            <a href="https://facebook.com/fixitcrew.sa" target="_blank">Facebook</a>
+            <a href="https://instagram.com/fixitcrew.sa" target="_blank">Instagram</a>
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2025 Fix-It Crew. Built with care in Cape Town.
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
